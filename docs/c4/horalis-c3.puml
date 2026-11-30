@@ -1,0 +1,56 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis - C4 Nivel 3 (Componentes da Aplicacao) - estado atual (HEAD)
+
+Person(equipe, "Equipe da clinica")
+System_Ext(appPaciente, "App do paciente", "Mobile")
+ContainerDb(postgres, "PostgreSQL 16", "Banco")
+ContainerDb(redis, "Redis 7", "Fila, cache, sessao")
+Container(objstore, "Object storage", "S3")
+System_Ext(whatsapp, "WhatsApp Cloud API")
+System_Ext(twilio, "Twilio (SMS)")
+
+Container_Boundary(app, "Aplicacao (PHP 8.2 / Laravel 10)") {
+    Component(painel, "Controllers do painel", "Blade + HTTP controllers", "Agenda, agendamentos, pacientes, profissionais, lista de espera, anexos, login.")
+    Component(apiv1, "Controllers da API v1", "App\\Http\\Controllers\\Api\\V1", "Auth por token, horarios livres, agendamentos (listar, criar, cancelar).")
+    Component(tenancy, "Tenancy", "IdentificarTenant, TenantContext, BelongsToTenant, TenantScope", "Resolve a clinica do usuario/token e aplica o escopo global por tenant_id.")
+    Component(auth, "Autenticacao", "Sessao (painel) e Sanctum (API)", "Login da equipe por sessao; paciente por token opaco por dispositivo.")
+    Component(agenda, "Servico de disponibilidade", "App\\Agenda\\Disponibilidade", "Calcula horarios livres e conflitos a partir de disponibilidades e bloqueios.")
+    Component(anexos, "Armazenamento de anexos", "App\\Anexos\\ArmazenamentoAnexos", "Grava anexo no object storage e gera URL pre-assinada temporaria.")
+    Component(cripto, "Criptografia de dados", "casts 'encrypted' + App\\Criptografia\\HashCpf", "Criptografa CPF e notas clinicas; gera cpf_hash (HMAC-SHA256) para busca.")
+    Component(eventos, "Eventos e listeners", "AgendamentoStatusAlterado + listeners", "Ao mudar status: registra no log e avisa a lista de espera.")
+    Component(lembretesCmd, "Comando de lembretes", "App\\Console\\Commands\\EnfileirarLembretes", "Seleciona agendamentos das proximas horas e despacha jobs (com trava anti-duplicacao).")
+    Component(lembretesJob, "Job de envio de lembrete", "App\\Jobs\\EnviarLembreteAgendamento", "Monta a mensagem e envia pelo canal resolvido.")
+    Component(canais, "Canais de lembrete", "CanalLembrete, FabricaDeCanais, CanalComFallback, WhatsAppCloud, SmsTwilio", "Estrategia plugavel: WhatsApp com fallback para SMS.")
+    Component(models, "Modelos de dominio", "Eloquent models", "Tenant, User, Paciente, Profissional, Servico, Disponibilidade, Bloqueio, Agendamento, Anexo, ListaEspera.")
+}
+
+Rel(equipe, painel, "Usa", "HTTPS")
+Rel(appPaciente, apiv1, "Chama", "HTTPS/JSON")
+
+Rel(painel, auth, "Autentica a sessao")
+Rel(apiv1, auth, "Autentica o token", "Sanctum")
+Rel(painel, tenancy, "Passa pelo middleware")
+Rel(apiv1, tenancy, "Passa pelo middleware")
+
+Rel(painel, agenda, "Consulta disponibilidade")
+Rel(apiv1, agenda, "Consulta disponibilidade")
+Rel(painel, anexos, "Envia e baixa anexos")
+Rel(painel, models, "Le e grava")
+Rel(apiv1, models, "Le e grava")
+Rel(painel, eventos, "Dispara mudanca de status")
+
+Rel(tenancy, models, "Aplica escopo global por tenant_id")
+Rel(models, cripto, "Aplica casts e gera cpf_hash")
+Rel(models, postgres, "Persiste", "SQL/TCP")
+Rel(anexos, objstore, "Grava e assina URL", "HTTPS (S3 API)")
+
+Rel(lembretesCmd, models, "Seleciona agendamentos")
+Rel(lembretesCmd, redis, "Despacha jobs e grava trava", "TCP (RESP)")
+Rel(lembretesJob, canais, "Envia a mensagem")
+Rel(canais, whatsapp, "Envia", "HTTPS")
+Rel(canais, twilio, "Envia (fallback)", "HTTPS")
+Rel(eventos, models, "Atualiza lista de espera")
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis - C4 Nivel 2 (Containers) - estado atual (HEAD)
+
+Person(equipe, "Equipe da clinica", "Recepcao, profissional, admin")
+System_Ext(appPaciente, "App do paciente", "Mobile, fora do repositorio")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)")
+System_Ext(twilio, "Twilio (SMS)")
+System_Ext(sentry, "Sentry")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "Nginx", "nginx 1.27", "Servidor web e proxy reverso. Serve public/ e encaminha para a aplicacao.")
+    Container(app, "Aplicacao", "PHP 8.2, Laravel 10, PHP-FPM", "Monolito: painel em Blade e API REST /api/v1. Multiplas instancias atras do load balancer.")
+    Container(worker, "Worker de filas", "PHP 8.2, Laravel queue:work", "Processa os jobs das filas 'notificacoes' e 'default' (envio de lembretes).")
+    Container(scheduler, "Scheduler", "PHP 8.2, Laravel schedule:work", "A cada 10 min executa 'lembretes:enfileirar'.")
+    ContainerDb(postgres, "Banco de dados", "PostgreSQL 16 (RDS em producao)", "Schema unico com tenant_id. Clinicas, usuarios, pacientes, agenda, anexos (metadados).")
+    ContainerDb(redis, "Redis", "Redis 7 (ElastiCache em producao)", "Fila de jobs, cache e sessoes do painel.")
+    Container(objstore, "Object storage", "S3 (AWS S3 em producao; s3mock no dev)", "Arquivos de anexos dos agendamentos.")
+}
+
+Rel(equipe, nginx, "Acessa o painel", "HTTPS")
+Rel(appPaciente, nginx, "Chama a API", "HTTPS/JSON")
+Rel(nginx, app, "Encaminha requisicoes", "HTTP (FastCGI/PHP-FPM)")
+
+Rel(app, postgres, "Le e grava (Eloquent, escopo por tenant_id)", "SQL/TCP")
+Rel(app, redis, "Enfileira jobs, le/grava cache e sessao", "TCP (RESP)")
+Rel(app, objstore, "Grava anexo e gera URL pre-assinada", "HTTPS (S3 API)")
+Rel(app, sentry, "Reporta erros", "HTTPS")
+
+Rel(scheduler, app, "Executa comando artisan no mesmo codigo", "CLI")
+Rel(scheduler, redis, "Despacha jobs de lembrete", "TCP (RESP)")
+Rel(scheduler, postgres, "Seleciona agendamentos a lembrar", "SQL/TCP")
+
+Rel(worker, redis, "Consome jobs da fila", "TCP (RESP)")
+Rel(worker, postgres, "Le agendamento e grava lembrete_enviado_em", "SQL/TCP")
+Rel(worker, whatsapp, "Envia lembrete (canal principal)", "HTTPS")
+Rel(worker, twilio, "Envia lembrete por SMS (fallback)", "HTTPS")
+
+Rel(appPaciente, objstore, "Baixa anexo pela URL pre-assinada", "HTTPS")
+
+@enduml
