@@ -83,7 +83,7 @@ Valide no fim: todo hash existe (git cat-file -e) e todo caminho existe no HEAD 
 
 **1. A IA tratou a arquitetura de 2019 como se fosse a atual.** Ao ler `docs/ARQUITETURA.md`
 (escrito pelo CTO em 2019, com tom autoritativo), o primeiro rascunho do HLD afirmava "um schema
-PostgreSQL por clínica", "anexos no disco local (storage/app/anexos (disco local)), download pelo Laravel" e
+PostgreSQL por clínica", "anexos no disco local (storage/app/anexos), download pelo Laravel" e
 "lembrete por e-mail síncrono". **Evidência que denunciou o erro:** o próprio histórico e o HEAD -
 `git show 827b1b7` ("remove schema por clínica") e a migration
 `2022_06_28_113000_remove_schema_from_tenants_table.php`; `config/database.php` com `search_path`

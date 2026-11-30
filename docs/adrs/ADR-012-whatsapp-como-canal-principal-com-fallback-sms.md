@@ -8,15 +8,16 @@
 - **Evidências:**
   - Commits: `174d1ba` ("feat: canal de whatsapp pela cloud api"), `e1dc55f` ("feat: opt-in de whatsapp no cadastro do paciente"), `16d93d2` ("feat: whatsapp como canal principal com fallback para sms"), `5b4aca3` ("chore: remove canal de e-mail dos lembretes")
   - Arquivos: `app/Lembretes/Canais/WhatsAppCloud.php`, `app/Lembretes/CanalComFallback.php`, `config/lembretes.php`, `database/migrations/2023_09_06_104000_add_aceita_whatsapp_to_pacientes_table.php`
-  - Rastros: `contexto/slack/arquitetura.md` (2023-09-12)
+  - Rastros: `contexto/slack/geral.md` (2023-09-12)
 - **Relações:**
   - **depends on** [ADR-004](ADR-004-interface-de-canal-de-lembrete.md)
+  - **depends on** [ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md)
 
 ## Contexto
 
 O SMS ([ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md)) reduziu faltas, mas é caro por
 mensagem e lido menos que o WhatsApp. Um piloto de WhatsApp em 40 clínicas (julho e agosto de
-2023) baixou as faltas de 18% para 11% (`contexto/slack/arquitetura.md`, 2023-09-12). A direção
+2023) baixou as faltas de 18% para 11% (`contexto/slack/geral.md`, 2023-09-12). A direção
 "um dia vai ter WhatsApp, deixa preparado", de 2020
 ([ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md)), amadureceu.
 
@@ -46,7 +47,7 @@ O canal de e-mail dos lembretes foi removido (commit `5b4aca3`).
 **Positivas**
 - Queda de faltas de 18% para 11% no piloto; WhatsApp é mais barato e mais lido que SMS.
 - Sem intermediário (BSP) guardando dado de paciente, e uma dependência a menos de fornecedor.
-- "Quase não mexemos no job": a interface de canal de 2020 "se pagou" (slack 2023-09-12).
+- "Quase não mexemos no job": a interface de canal de 2020 "se pagou" (`contexto/slack/geral.md`, 2023-09-12).
 
 **Negativas**
 - Dependência direta da Cloud API da Meta e de templates aprovados no gerenciador da Meta.

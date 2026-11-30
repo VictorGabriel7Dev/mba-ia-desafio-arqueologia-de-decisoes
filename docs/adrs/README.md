@@ -1,6 +1,6 @@
 # Decisões arquiteturais do Horalis (ADRs)
 
-Registro das decisões arquiteturais que moldaram o Horalis entre 2019 e 2023, reconstruídas a
+Registro das decisões arquiteturais que moldaram o Horalis de 2019 a 2025 (as decisões caem entre 2019 e 2023; 2024 e 2025 trazem só manutenção e tuning, sem decisão arquitetural nova, como mostram os candidatos descartados), reconstruídas a
 partir do código, do histórico do git e dos rastros em `contexto/`, `docs/ARQUITETURA.md` e
 `docs/postmortems/`. Formato **MADR**: cada ADR tem status, data, contexto, opções consideradas,
 decisão e consequências, e cita commits e arquivos como evidência.
@@ -69,6 +69,7 @@ graph TD
     ADR007 -->|depends on| ADR006
     ADR009 -->|depends on| ADR008
     ADR012 -->|depends on| ADR004
+    ADR012 -->|depends on| ADR005
 
     classDef superseded fill:#eee,stroke:#999,color:#777,stroke-dasharray: 5 5;
 ```

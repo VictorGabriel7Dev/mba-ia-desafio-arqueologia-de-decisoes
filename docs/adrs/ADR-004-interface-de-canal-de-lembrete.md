@@ -44,7 +44,7 @@ canal a partir da configuração, e o job recebe um `CanalLembrete` por injeçã
 **Positivas**
 - Adicionar um canal passou a ser escrever uma nova implementação, sem tocar no job. Em 2023, o
   WhatsApp "entrou como mais uma implementação do `CanalLembrete`" e "a interface de 2020 se pagou"
-  (slack 2023-09-12) - ver [ADR-012](ADR-012-whatsapp-como-canal-principal-com-fallback-sms.md).
+  (`contexto/slack/geral.md`, 2023-09-12) - ver [ADR-012](ADR-012-whatsapp-como-canal-principal-com-fallback-sms.md).
 - Permitiu compor canais (ex.: cadeia com fallback) sem o job saber disso.
 
 **Negativas**

@@ -65,6 +65,7 @@ Dentro da aplicação (ver [`c4/horalis-c3.puml`](c4/horalis-c3.puml)):
 - **Lembretes** - comando `EnfileirarLembretes`, job `EnviarLembreteAgendamento` e os canais
   (`CanalLembrete`, `FabricaDeCanais`, `CanalComFallback`, `WhatsAppCloud`, `SmsTwilio`)
   ([ADR-004](adrs/ADR-004-interface-de-canal-de-lembrete.md),
+  [ADR-005](adrs/ADR-005-sms-via-twilio-como-canal-adicional.md),
   [ADR-012](adrs/ADR-012-whatsapp-como-canal-principal-com-fallback-sms.md)).
 - **Modelos** - Eloquent: `Tenant`, `User`, `Paciente`, `Profissional`, `Servico`,
   `Disponibilidade`, `Bloqueio`, `Agendamento`, `Anexo`, `ListaEspera`.

@@ -8,7 +8,7 @@
 - **Evidências:**
   - Commits: `72295a3` ("feat: disco s3 e serviço s3 local no compose"), `1eec607` ("feat: anexos no s3 com url temporária"), `220dd2e` ("chore: comando para migrar anexos locais para o s3")
   - Arquivos: `app/Anexos/ArmazenamentoAnexos.php`, `app/Http/Controllers/AnexoController.php`, `config/filesystems.php`, `docker-compose.yml` (serviço `s3`)
-  - Rastros: `contexto/slack/arquitetura.md` (2021-08-10, 2021-08-11 e 2021-08-18)
+  - Rastros: `contexto/slack/arquitetura.md` (2021-08-10, 2021-08-12 e 2021-08-18)
 - **Relações:**
   - **depends on** [ADR-008](ADR-008-infra-aws-multiplas-instancias-atras-de-lb.md)
 
@@ -17,7 +17,7 @@
 Com a segunda instância da aplicação atrás do balanceador
 ([ADR-008](ADR-008-infra-aws-multiplas-instancias-atras-de-lb.md)), a recepção reclamou que "o
 anexo sumiu": um exame subido de manhã dava 404 ao ser aberto, de forma intermitente ("uma vez
-sim, uma vez não"). A causa: os anexos iam para storage/app/anexos (disco local), no disco local do servidor;
+sim, uma vez não"). A causa: os anexos iam para storage/app/anexos, no disco local do servidor;
 o upload caía numa instância e o download, na outra (`contexto/slack/arquitetura.md`, 2021-08-10).
 
 ## Opções consideradas
@@ -50,5 +50,5 @@ slack 2021-08-18).
 **Negativas**
 - Dependência de um serviço de object storage externo e do relógio/assinatura das URLs.
 - O `docs/ARQUITETURA.md` (2019) ficou desatualizado: ele ainda descreve os anexos "no disco local
-  do servidor, em storage/app/anexos (disco local)" e o download "pelo Laravel". O retrato atual está no
+  do servidor, em storage/app/anexos" e o download "pelo Laravel". O retrato atual está no
   [HLD](../HLD.md).
