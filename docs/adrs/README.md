@@ -69,7 +69,7 @@ graph TD
     ADR007 -->|depends on| ADR006
     ADR009 -->|depends on| ADR008
     ADR012 -->|depends on| ADR004
-    ADR012 -->|depends on| ADR005
+    ADR012 -->|amends| ADR005
 
     classDef superseded fill:#eee,stroke:#999,color:#777,stroke-dasharray: 5 5;
 ```

@@ -11,6 +11,7 @@
   - Rastros: `contexto/slack/arquitetura.md` (2020-03-10 e 2020-03-11)
 - **Relações:**
   - **depends on** [ADR-004](ADR-004-interface-de-canal-de-lembrete.md)
+  - **amended by** [ADR-012](ADR-012-whatsapp-como-canal-principal-com-fallback-sms.md)
 
 ## Contexto
 

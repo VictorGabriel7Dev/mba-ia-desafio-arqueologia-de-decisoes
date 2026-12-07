@@ -11,7 +11,7 @@
   - Rastros: `contexto/slack/geral.md` (2023-09-12)
 - **Relações:**
   - **depends on** [ADR-004](ADR-004-interface-de-canal-de-lembrete.md)
-  - **depends on** [ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md)
+  - **amends** [ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md)
 
 ## Contexto
 
@@ -54,3 +54,7 @@ O canal de e-mail dos lembretes foi removido (commit `5b4aca3`).
 - O opt-in `aceita_whatsapp` precisa ser coletado; sem ele, o custo volta para o SMS.
 - O e-mail deixou de ser um canal de lembrete (commit `5b4aca3`): hoje os canais são apenas
   WhatsApp e SMS.
+- Esta decisão emenda a [ADR-005](ADR-005-sms-via-twilio-como-canal-adicional.md) (2020): o SMS
+  deixa de ser canal adicional e passa a fallback do WhatsApp. A ADR-005 segue válida (Accepted),
+  agora no papel de fallback, não substituída; por isso a relação é `amends`/`amended by`, não
+  `supersedes`.
